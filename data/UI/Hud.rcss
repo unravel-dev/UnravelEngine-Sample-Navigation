@@ -1,0 +1,374 @@
+@font-face {
+	font-family: Playground;
+	font-weight: 400;
+	src: "engine:/data/fonts/Inter/static/Inter-Regular.ttf";
+}
+
+@font-face {
+	font-family: Playground;
+	font-weight: 600;
+	src: "engine:/data/fonts/Inter/static/Inter-SemiBold.ttf";
+}
+
+@font-face {
+	font-family: Playground;
+	font-weight: 800;
+	src: "engine:/data/fonts/Inter/static/Inter-ExtraBold.ttf";
+}
+
+html, body {
+	width: 100vw;
+	height: 100vh;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+/* The HUD only shows; the help panel takes the mouse while it is open. */
+body {
+	font-family: Playground;
+	font-weight: 400;
+	font-size: 14dp;
+	color: #e9eef3;
+	background-color: rgba(0, 0, 0, 0);
+	pointer-events: none;
+}
+
+.panel {
+	position: absolute;
+	padding: 12dp 16dp;
+	border-radius: 10dp;
+	background-color: rgba(10, 14, 22, 190);
+	border: 1dp rgba(90, 200, 255, 60);
+}
+
+.caption {
+	font-weight: 800;
+	font-size: 11dp;
+	letter-spacing: 1.5dp;
+	color: #5ac8ff;
+	margin-bottom: 8dp;
+}
+
+.key {
+	display: inline-block;
+	font-weight: 600;
+	font-size: 11dp;
+	color: #10161c;
+	background-color: #8fdcff;
+	border-radius: 4dp;
+	padding: 1dp 6dp;
+	margin-right: 8dp;
+}
+
+.key.inline {
+	margin-left: 4dp;
+}
+
+.key.gap {
+	margin-left: 14dp;
+}
+
+.row {
+	display: block;
+	margin: 4dp 0;
+}
+
+/* ---------- brand, top left ---------- */
+
+#brand {
+	left: 20dp;
+	top: 20dp;
+	width: 360dp;
+}
+
+#brand-title {
+	font-weight: 800;
+	font-size: 20dp;
+	letter-spacing: 2dp;
+	color: #ffffff;
+}
+
+.brand-sub {
+	margin-top: 4dp;
+	font-size: 12dp;
+	color: #aab4c0;
+}
+
+/* ---------- station card, top right ---------- */
+
+#station {
+	right: 20dp;
+	top: 20dp;
+	width: 400dp;
+}
+
+#station-title {
+	font-weight: 800;
+	font-size: 17dp;
+	color: #ffffff;
+	margin-bottom: 6dp;
+}
+
+#station-description {
+	font-size: 13dp;
+	color: #d5dde6;
+}
+
+#station-try {
+	margin-top: 8dp;
+	font-size: 13dp;
+	color: #8fdcff;
+}
+
+/* ---------- last path search, bottom left ---------- */
+
+#path {
+	left: 20dp;
+	bottom: 20dp;
+	width: 320dp;
+	font-size: 13dp;
+}
+
+.label {
+	display: inline-block;
+	width: 84dp;
+	color: #8a96a3;
+}
+
+.status {
+	font-weight: 600;
+}
+
+.status.complete { color: #6cf08c; }
+.status.partial { color: #ffcf6b; }
+.status.failed { color: #ff6a5a; }
+
+.note {
+	margin-top: 6dp;
+	font-size: 12dp;
+	color: #aab4c0;
+}
+
+.reason {
+	margin-top: 6dp;
+	font-size: 12dp;
+	color: #ffcf6b;
+}
+
+/* ---------- the Crypt's horde, right ---------- */
+
+#horde {
+	right: 20dp;
+	bottom: 60dp;
+	width: 320dp;
+}
+
+.label.wide {
+	width: 104dp;
+}
+
+body.touch #horde {
+	bottom: 76dp;
+}
+
+/* ---------- hints, bottom right ---------- */
+
+#hints {
+	right: 20dp;
+	bottom: 20dp;
+	font-size: 12dp;
+	color: #c3ccd6;
+}
+
+/* ---------- station bar, bottom centre (touch) ---------- */
+
+#station-bar {
+	left: 50%;
+	bottom: 12dp;
+	width: 760dp;
+	margin-left: -380dp;
+	padding: 6dp;
+	text-align: center;
+	pointer-events: auto;
+}
+
+/* The path panel stands above the bar. */
+body.touch #path {
+	bottom: 76dp;
+}
+
+.bar-key {
+	display: inline-block;
+	min-width: 34dp;
+	margin: 3dp;
+	padding: 8dp 10dp;
+	border-radius: 6dp;
+	font-weight: 600;
+	color: #10161c;
+	background-color: #8fdcff;
+	text-align: center;
+	cursor: pointer;
+}
+
+.bar-key:active {
+	background-color: #c2ecff;
+}
+
+.bar-key.pack {
+	background-color: #ffcf6b;
+}
+
+.bar-key.strike {
+	background-color: #ff8a6b;
+}
+
+.bar-key.mode {
+	background-color: #c9a6ff;
+}
+
+.bar-key.help {
+	color: #e9eef3;
+	background-color: rgba(90, 200, 255, 60);
+}
+
+/* ---------- help, centre ---------- */
+
+.modal {
+	left: 50%;
+	top: 8vh;
+	width: 520dp;
+	margin-left: -260dp;
+	max-height: 84vh;
+	overflow-y: auto;
+	box-sizing: border-box;
+	padding: 18dp 22dp;
+	pointer-events: auto;
+	background-color: rgba(10, 14, 22, 230);
+}
+
+.close {
+	display: inline-block;
+	margin-top: 12dp;
+	padding: 6dp 14dp;
+	border-radius: 6dp;
+	font-weight: 600;
+	color: #10161c;
+	background-color: #8fdcff;
+	cursor: pointer;
+}
+
+.close:hover {
+	background-color: #c2ecff;
+}
+
+/* ---------- small screens: a phone held either way ---------- */
+
+@media (max-height: 500dp) {
+	.panel {
+		padding: 8dp 12dp;
+		border-radius: 8dp;
+	}
+
+	#brand {
+		left: 10dp;
+		top: 10dp;
+		width: 280dp;
+	}
+
+	#brand-title {
+		font-size: 15dp;
+	}
+
+	#station {
+		right: 10dp;
+		top: 10dp;
+		width: 300dp;
+	}
+
+	#station-description,
+	#station-try {
+		font-size: 11dp;
+	}
+
+	#path {
+		left: 10dp;
+		bottom: 10dp;
+		width: 240dp;
+		font-size: 11dp;
+	}
+
+	#horde {
+		right: 10dp;
+		bottom: 10dp;
+		width: 250dp;
+		font-size: 11dp;
+	}
+
+	.label.wide {
+		width: 84dp;
+	}
+
+	body.touch #horde {
+		bottom: 62dp;
+	}
+
+	.label {
+		width: 64dp;
+	}
+
+	.bar-key {
+		min-width: 28dp;
+		padding: 6dp 8dp;
+	}
+
+	body.touch #path {
+		bottom: 62dp;
+	}
+}
+
+@media (max-width: 600dp) {
+	#brand,
+	#station {
+		left: 3vw;
+		right: 3vw;
+		width: auto;
+	}
+
+	#station {
+		top: auto;
+		bottom: 40vh;
+	}
+
+	#path {
+		left: 3vw;
+		width: 60vw;
+	}
+
+	#station-bar {
+		left: 3vw;
+		right: 3vw;
+		width: auto;
+		margin-left: 0;
+	}
+
+	body.touch #path {
+		bottom: 118dp;
+	}
+
+	/* Under the title: the bottom holds the path panel and the bar. */
+	#horde,
+	body.touch #horde {
+		left: 3vw;
+		right: 3vw;
+		top: 96dp;
+		bottom: auto;
+		width: auto;
+	}
+
+	.modal {
+		left: 3vw;
+		right: 3vw;
+		width: auto;
+		margin-left: 0;
+	}
+}

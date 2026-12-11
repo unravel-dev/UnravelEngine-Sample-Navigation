@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Navigation Playground",
+  "topic": "Navigation",
+  "description": "Seven stations around a plaza and a gate to a second scene, seen from above: click the ground and the hero walks there over the navigation mesh. Shows areas with costs and per-walker filters, islands and reachability, a sliding door that is a Nav Obstacle, two agent types with meshes of their own, Nav Areas that move in play without a rebuild, random points, raycasts and nearest edges, paths searched in the background with FindPathAsync, and Nav Links that climb, jump, drop and teleport. Past the gate, a scene loaded beside the playground joins its mesh at the border, a path of most of a kilometer is searched over the graphs of the tiles, and Nav Build Around builds the mesh around the hero while the game runs. In the Crypt, ten packs of fifty monsters chase the hero round lever doors, over burning ground and down from a balcony, drawn with instanced draws, as entities or as Nav Agents, with the frame's cost of each.",
+  "tags": [
+    "Navigation",
+    "Pathfinding",
+    "AI"
+  ],
+  "icon": "sign-direction",
+  "order": 35,
+  "added": "2026-12-09",
+  "thumbnail": "thumbnail.jpg"
+}

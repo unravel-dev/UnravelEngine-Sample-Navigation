@@ -1,0 +1,84 @@
+<html>
+<head>
+    <title>Navigation Playground HUD</title>
+    <link type="text/rcss" href="engine:/data/ui/rml.rcss"/>
+    <link type="text/rcss" href="app:/data/UI/Hud.rcss"/>
+</head>
+<body data-model="hud" data-class-touch="touch">
+    <div id="brand" class="panel">
+        <div id="brand-title">NAVIGATION PLAYGROUND</div>
+        <div class="brand-sub" data-if="!touch">An Unravel Engine sample. Click the ground to walk; keys 1 - 9 go to a station.</div>
+        <div class="brand-sub" data-if="touch">An Unravel Engine sample. Tap the ground to walk there; the bar below goes to a station.</div>
+    </div>
+
+    <div id="station" class="panel" data-if="hasStation">
+        <div id="station-title">{{ title }}</div>
+        <div id="station-description">{{ description }}</div>
+        <div id="station-try">{{ tryText }}</div>
+    </div>
+
+    <div id="path" class="panel" data-if="hasPath">
+        <div class="caption">LAST PATH SEARCH</div>
+        <div class="row"><span class="label">Status</span><span data-attr-class="'status ' + statusClass">{{ status }}</span></div>
+        <div class="row"><span class="label">Length</span>{{ length }}</div>
+        <div class="row"><span class="label">Cost</span>{{ cost }}</div>
+        <div class="row"><span class="label">Corners</span>{{ corners }}</div>
+        <div class="row"><span class="label">Polygons</span>{{ explored }}</div>
+        <div class="row"><span class="label">Search</span>{{ milliseconds }}</div>
+        <div class="note">{{ snap }}</div>
+        <div class="reason" data-if="reason != ''">{{ reason }}</div>
+    </div>
+
+    <div id="horde" class="panel" data-if="hasHorde">
+        <div class="caption">THE HORDE</div>
+        <div class="row"><span class="label wide">Mode</span>{{ hordeMode }}</div>
+        <div class="note">{{ hordeNote }}</div>
+        <div class="row"><span class="label wide">Monsters</span>{{ monsters }}</div>
+        <div class="row"><span class="label wide">Chasing</span>{{ chasing }}</div>
+        <div class="row"><span class="label wide">Fallen</span>{{ slain }}</div>
+        <div class="row"><span class="label wide">Entities</span>{{ entities }}</div>
+        <div class="row"><span class="label wide">Frame</span>{{ frame }}</div>
+        <div class="row"><span class="label wide">Horde script</span>{{ script }}</div>
+    </div>
+
+    <div id="hints" class="panel" data-if="!touch &amp;&amp; !helpOpen">
+        <span class="key">F1</span>controls
+        <span class="key gap">1 - 9</span>stations
+        <span class="key gap">0</span>plaza
+        <span class="key gap">P</span>pack
+        <span data-if="hasHorde"><span class="key gap">Space</span>strike<span class="key gap">M</span>mode</span>
+    </div>
+
+    <div id="station-bar" class="panel" data-if="touch &amp;&amp; !helpOpen">
+        <div class="bar-key" data-event-click="GoTo(0)">Plaza</div>
+        <div class="bar-key" data-for="key, i : stationKeys" data-event-click="GoTo(i + 1)">{{ key }}</div>
+        <div class="bar-key pack" data-event-click="TogglePack()">Pack</div>
+        <div class="bar-key strike" data-if="hasHorde" data-event-click="Strike()">Strike</div>
+        <div class="bar-key mode" data-if="hasHorde" data-event-click="NextMode()">Mode</div>
+        <div class="bar-key help" data-event-click="ToggleHelp()">Help</div>
+    </div>
+
+    <div id="help" class="panel modal" data-if="helpOpen">
+        <div class="caption">CONTROLS</div>
+        <div data-if="!touch">
+            <div class="row"><span class="key">Left click</span>walk to the ground clicked; hold to steer</div>
+            <div class="row"><span class="key">Click a lever</span>walk up to it and pull it</div>
+            <div class="row"><span class="key">Wheel</span>move the camera nearer or further</div>
+            <div class="row"><span class="key">Q E</span>turn the camera around the hero</div>
+            <div class="row"><span class="key">1 - 9</span>go to a station, <span class="key inline">0</span>back to the plaza</div>
+            <div class="row"><span class="key">P</span>the pack at the camp follows you, or goes home</div>
+            <div class="row"><span class="key">Space</span>in the Crypt, strike the monsters round you</div>
+            <div class="row"><span class="key">M</span>in the Crypt, switch how the monsters are made and drawn</div>
+        </div>
+        <div data-if="touch">
+            <div class="row"><span class="key">Tap</span>walk to the ground tapped; hold to steer</div>
+            <div class="row"><span class="key">Tap a lever</span>walk up to it and pull it</div>
+            <div class="row"><span class="key">1 - 9</span>go to a station, <span class="key inline">Plaza</span>back to the plaza</div>
+            <div class="row"><span class="key">Pack</span>the pack at the camp follows you, or goes home</div>
+            <div class="row"><span class="key">Strike</span>in the Crypt, strike the monsters round you</div>
+            <div class="row"><span class="key">Mode</span>in the Crypt, switch how the monsters are made and drawn</div>
+        </div>
+        <div class="close nav" data-event-click="ToggleHelp()">Close</div>
+    </div>
+</body>
+</html>
